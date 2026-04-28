@@ -1,0 +1,130 @@
+
+Buatkan kode website interaktif dengan HTML, CSS, Java Script dengan tema tentang pergi bermotor motor sore  serta konteksnya "Ayo jalan² ke pelabuhan " yang harus menekan yes/no dan jika menekan tombol no, tombol no tersebut akan berputar putar hingga pengguna menekan tombol yes lalu berikan kode dalam 1 file
+
+Berikut ini satu file lengkap (HTML + CSS + JavaScript) untuk website interaktif sesuai permintaanmu. Tinggal copy lalu simpan sebagai index.html, lalu buka di browser.
+
+Fitur:
+
+Tema: ajakan pergi naik motor sore ke pelabuhan
+
+Ada tombol Yes dan No
+
+Tombol No akan kabur/berputar-putar saat diarahkan
+
+User “dipaksa” menekan Yes 😄
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayo ke Pelabuhan!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to top, #87ceeb, #fca311);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      background-color: #45a049;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #333;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌅 Ayo Jalan-jalan!</h1>
+    <p>Ayo jalan² ke pelabuhan naik motor sore ini 🚴‍♂️</p>
+
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+
+    <div class="message" id="message">
+      Yeyy! Kita berangkat ke pelabuhan sore ini! 🌊🏍️
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Posisi awal tombol No
+    noBtn.style.top = "60%";
+    noBtn.style.left = "55%";
+
+    // Fungsi agar tombol No kabur + muter
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      noBtn.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+    });
+
+    // Jika Yes ditekan
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
